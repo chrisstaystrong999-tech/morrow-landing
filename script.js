@@ -289,6 +289,12 @@ window.addEventListener('resize', resize);
 document.addEventListener('scroll', (event) => {
   const scrollY = window.scrollY;
   sceneEl.style.transform = `translate3d(0, ${scrollY * 0.14}px, 0)`;
+  // Add scroll physics to particles
+  if (particleGroup) {
+    const scrollFactor = Math.min(scrollY / 1000, 1);
+    particleGroup.position.y = -scrollFactor * 20;
+    particleGroup.rotation.z = scrollFactor * 0.1;
+  }
 });
 
 let lastTime = 0;
@@ -304,3 +310,52 @@ prepareScene();
 declareInteractions();
 animateTicker();
 requestAnimationFrame(animate);
+
+// Scroll-triggered animations
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.utils.toArray('.scroll-section').forEach((section, i) => {
+  gsap.to(section.querySelector('.section-content'), {
+    opacity: 1,
+    y: 0,
+    duration: 1.2,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: section,
+      start: 'top 80%',
+      end: 'bottom 20%',
+      toggleActions: 'play none none reverse'
+    }
+  });
+});
+
+// Advanced parallax for insight cards
+gsap.utils.toArray('.insight-card').forEach((card, i) => {
+  gsap.to(card, {
+    y: -50,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: card,
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+});
+
+// Data stream animation
+gsap.to('#data-stream', {
+  backgroundPosition: '200% 0',
+  duration: 10,
+  repeat: -1,
+  ease: 'none'
+});
+
+// Future visual pulsing
+gsap.to('#future-visual', {
+  scale: 1.05,
+  duration: 2,
+  yoyo: true,
+  repeat: -1,
+  ease: 'sine.inOut'
+});
