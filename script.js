@@ -329,13 +329,13 @@ gsap.utils.toArray('.scroll-section').forEach((section, i) => {
   });
 });
 
-// Advanced parallax for insight cards
-gsap.utils.toArray('.insight-card').forEach((card, i) => {
-  gsap.to(card, {
-    y: -50,
+// Advanced parallax for tech items
+gsap.utils.toArray('.tech-item').forEach((item, i) => {
+  gsap.to(item, {
+    y: -30,
     ease: 'none',
     scrollTrigger: {
-      trigger: card,
+      trigger: item,
       start: 'top bottom',
       end: 'bottom top',
       scrub: true
@@ -343,19 +343,29 @@ gsap.utils.toArray('.insight-card').forEach((card, i) => {
   });
 });
 
-// Data stream animation
-gsap.to('#data-stream', {
-  backgroundPosition: '200% 0',
-  duration: 10,
-  repeat: -1,
-  ease: 'none'
+// Future metrics count-up
+gsap.to('.metric .number', {
+  innerText: (i, target) => {
+    const values = ['99.7%', '0.001s', '24/7'];
+    return values[i];
+  },
+  duration: 2,
+  ease: 'power2.out',
+  scrollTrigger: {
+    trigger: '.future-metrics',
+    start: 'top 80%',
+    toggleActions: 'play none none reverse'
+  }
 });
 
-// Future visual pulsing
-gsap.to('#future-visual', {
-  scale: 1.05,
-  duration: 2,
-  yoyo: true,
-  repeat: -1,
-  ease: 'sine.inOut'
+// Subtle glow animation on tech items
+gsap.utils.toArray('.tech-item').forEach((item) => {
+  gsap.to(item, {
+    boxShadow: '0 32px 80px rgba(84, 196, 255, 0.15)',
+    duration: 2,
+    repeat: -1,
+    yoyo: true,
+    ease: 'sine.inOut',
+    delay: Math.random() * 2
+  });
 });

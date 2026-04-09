@@ -6,3 +6,5 @@ build/
 .env
 .env.local
 .cache
+.vercel
+.env*.local
