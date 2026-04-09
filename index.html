@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morrow — Financial Intelligence OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="scene">
+      <canvas id="three-canvas"></canvas>
+      <div id="scene-overlay"></div>
+      <div id="logo-container" class="hidden">
+        <div id="logo-card">
+          <div id="logo-text">MORROW</div>
+          <div id="logo-reflection"></div>
+        </div>
+        <div id="tagline" class="hidden">The storm is already here. The only question is — are you positioned?</div>
+        <button id="enter-btn" class="hidden">Enter Morrow →</button>
+      </div>
+      <div id="light-flares"></div>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <div class="dash-wrap">
+        <div class="dash-top">
+          <div class="dash-brand">MORROW</div>
+          <div class="ticker" id="ticker">S&P 500 ▲0.74%  •  BTC ▼1.2%  •  USD/JPY 149.50  •  AI Alpha +24.3%</div>
+        </div>
+        <div class="dash-grid">
+          <section class="card macro" data-title="Macro Intelligence">
+            <div class="card-title">Macro Intelligence</div>
+            <div class="chart" id="macro-chart">
+              <div class="area-fill"></div>
+              <div class="line"></div>
+            </div>
+            <div class="metric"><span>Projected Growth</span><strong id="growth-value">0%</strong></div>
+          </section>
+
+          <section class="card signals" data-title="Live Market Signals">
+            <div class="card-title">Live Market Signals</div>
+            <ul class="signal-list">
+              <li>Emerging liquidity surge in AI equities</li>
+              <li>Short-term sell pressure in energy corridors</li>
+              <li>Cross-border credit risk easing</li>
+            </ul>
+          </section>
+
+          <section class="card risk" data-title="Global Risk Indicators">
+            <div class="card-title">Global Risk Indicators</div>
+            <div class="risk-grid">
+              <div class="risk-pill"><span>Sentiment</span><strong>79</strong></div>
+              <div class="risk-pill"><span>Volatility</span><strong>21</strong></div>
+              <div class="risk-pill"><span>Liquidity</span><strong>92</strong></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r150/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
